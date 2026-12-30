@@ -160,7 +160,6 @@ public extension FlexUI where Component == UIContentUnavailableConfiguration {
     ///
     /// - Parameter alignment: The alignment to use.
     /// - Returns: The current instance of `FlexUI` for further configuration.
-    @available(iOS 17.0, *)
     @discardableResult
     func alignment(_ alignment: UIContentUnavailableConfiguration.Alignment) -> FlexUI<UIContentUnavailableConfiguration> {
         var config = component
