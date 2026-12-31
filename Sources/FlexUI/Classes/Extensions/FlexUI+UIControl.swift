@@ -8,6 +8,7 @@ import UIKit
 @MainActor private let kMapTable = NSMapTable<AnyObject, Command>.weakToStrongObjects()
 
 /// An extension to `FlexUI` that adds helper methods for configuring `UIControl` properties.
+@MainActor
 public extension FlexUI where Component: UIControl {
     /// Adds a custom command block to be executed when the control is tapped.
     ///
@@ -16,7 +17,6 @@ public extension FlexUI where Component: UIControl {
     ///   - event: The event to associate the command with (default is `.touchUpInside`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func add(command: (() -> Void)?, event: UIControl.Event = .touchUpInside) -> Self {
         guard let command else {
             return self
@@ -36,7 +36,6 @@ public extension FlexUI where Component: UIControl {
     ///   - event: The event to associate the command with.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func add(command: ((Component) -> Void)?, event: UIControl.Event) -> Self {
         guard let command else {
             return self

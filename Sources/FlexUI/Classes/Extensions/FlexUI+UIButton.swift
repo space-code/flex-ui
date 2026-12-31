@@ -7,6 +7,7 @@ import UIKit
 
 /// An extension to `FlexUI` that adds helper methods for configuring `UIButton` properties.
 /// These methods allow for fluent configuration of button properties such as title, image, alignment, and actions.
+@MainActor
 public extension FlexUI where Component: UIButton {
     /// Adds an action to the button for a specified event.
     ///
@@ -16,7 +17,6 @@ public extension FlexUI where Component: UIButton {
     ///   - event: The event to associate the action with (e.g., `.touchUpInside`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func action(_ target: Any?, _ selector: Selector, _ event: UIControl.Event) -> Self {
         component.addTarget(target, action: selector, for: event)
         return self
@@ -29,7 +29,6 @@ public extension FlexUI where Component: UIButton {
     ///   - state: The state for which to set the title (default is `.normal`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func title(_ title: String?, for state: UIControl.State = .normal) -> Self {
         component.setTitle(title, for: state)
         return self
@@ -42,7 +41,6 @@ public extension FlexUI where Component: UIButton {
     ///   - state: The state for which to set the title (default is `.normal`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func attributedTitle(_ title: NSAttributedString?, for state: UIControl.State = .normal) -> Self {
         component.setAttributedTitle(title, for: state)
         return self
@@ -55,7 +53,6 @@ public extension FlexUI where Component: UIButton {
     ///   - state: The state for which to set the title color (default is `.normal`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func titleColor(_ color: UIColor, for state: UIControl.State = .normal) -> Self {
         component.setTitleColor(color, for: state)
         return self
@@ -66,7 +63,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter alignment: The text alignment to apply (e.g., `.center`, `.left`, `.right`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func textAlignment(_ alignment: NSTextAlignment) -> Self {
         component.titleLabel?.textAlignment = alignment
         return self
@@ -77,7 +73,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter number: The maximum number of lines for the title (default is 1).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func numberOfLines(_ number: Int) -> Self {
         component.titleLabel?.numberOfLines = number
         return self
@@ -88,7 +83,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter value: The minimum scale factor to apply (e.g., 0.5).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func minimumScaleFactor(_ value: CGFloat) -> Self {
         component.titleLabel?.minimumScaleFactor = value
         return self
@@ -99,7 +93,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter mode: The line break mode to apply (e.g., `.byWordWrapping`, `.byTruncatingTail`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func lineBreakMode(_ mode: NSLineBreakMode) -> Self {
         component.titleLabel?.lineBreakMode = mode
         return self
@@ -110,7 +103,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter contentMode: The content mode to apply to the image view (e.g., `.scaleAspectFit`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func imageContentMode(_ contentMode: UIView.ContentMode) -> Self {
         component.imageView?.contentMode = contentMode
         return self
@@ -121,7 +113,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter adjustment: The horizontal alignment to apply (e.g., `.center`, `.left`, `.right`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func contentHorizontalAlignment(_ adjustment: UIControl.ContentHorizontalAlignment) -> Self {
         component.contentHorizontalAlignment = adjustment
         return self
@@ -132,7 +123,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter adjustment: The vertical alignment to apply (e.g., `.center`, `.top`, `.bottom`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func contentVerticalAlignment(_ adjustment: UIControl.ContentVerticalAlignment) -> Self {
         component.contentVerticalAlignment = adjustment
         return self
@@ -143,7 +133,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter insets: The insets to apply to the image view.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func imageEdgeInsets(_ insets: UIEdgeInsets) -> Self {
         component.imageEdgeInsets = insets
         return self
@@ -154,7 +143,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter insets: The insets to apply to the title label.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func titleEdgeInsets(_ insets: UIEdgeInsets) -> Self {
         component.titleEdgeInsets = insets
         return self
@@ -165,7 +153,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter inset: The insets to apply to the entire button's content.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func contentEdgeInsets(_ inset: UIEdgeInsets) -> Self {
         component.contentEdgeInsets = inset
         return self
@@ -176,7 +163,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter atrib: The semantic content attribute to apply (e.g., `.unspecified`, `.forceLeftToRight`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func semanticContentAttribute(_ atrib: UISemanticContentAttribute) -> Self {
         component.semanticContentAttribute = atrib
         return self
@@ -189,7 +175,6 @@ public extension FlexUI where Component: UIButton {
     ///   - controlState: The state for which to set the background image (default is `.normal`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func backgroundImage(_ image: UIImage?, for controlState: UIControl.State = .normal) -> Self {
         component.setBackgroundImage(image, for: controlState)
         return self
@@ -200,7 +185,6 @@ public extension FlexUI where Component: UIButton {
     /// - Parameter isEnable: A boolean indicating whether the button should be enabled or disabled.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func enable(_ isEnable: Bool) -> Self {
         component.isEnabled = isEnable
         return self
@@ -213,7 +197,6 @@ public extension FlexUI where Component: UIButton {
     ///   - controlState: The state for which to set the background image (default is `.normal`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func setImage(_ image: UIImage?, for controlState: UIControl.State = .normal) -> Self {
         component.setImage(image, for: controlState)
         return self

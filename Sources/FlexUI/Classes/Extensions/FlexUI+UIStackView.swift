@@ -7,13 +7,13 @@ import UIKit
 
 /// An extension to `FlexUI` that adds helper methods for configuring `UIStackView` properties.
 /// These methods enable easy configuration of common `UIStackView` properties using a fluent interface.
+@MainActor
 public extension FlexUI where Component: UIStackView {
     /// Sets the axis along which the arranged views in the stack are laid out.
     ///
     /// - Parameter axis: The axis for layout (either `.horizontal` or `.vertical`).
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func axis(_ axis: NSLayoutConstraint.Axis) -> Self {
         component.axis = axis
         return self
@@ -25,7 +25,6 @@ public extension FlexUI where Component: UIStackView {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func distribution(_ distribution: UIStackView.Distribution) -> Self {
         component.distribution = distribution
         return self
@@ -37,7 +36,6 @@ public extension FlexUI where Component: UIStackView {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func spacing(_ space: CGFloat) -> Self {
         component.spacing = space
         return self
@@ -49,7 +47,6 @@ public extension FlexUI where Component: UIStackView {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func alignment(_ alignment: UIStackView.Alignment) -> Self {
         component.alignment = alignment
         return self
@@ -61,7 +58,6 @@ public extension FlexUI where Component: UIStackView {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func addArrangeSubviews(_ subviews: [UIView]) -> Self {
         subviews.forEach { component.addArrangedSubview($0) }
         return self
@@ -73,7 +69,6 @@ public extension FlexUI where Component: UIStackView {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func layoutMargins(_ value: NSDirectionalEdgeInsets) -> Self {
         component.isLayoutMarginsRelativeArrangement = true
         component.directionalLayoutMargins = value
@@ -88,7 +83,6 @@ public extension FlexUI where Component: UIStackView {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func setCustomSpacing(_ spacing: CGFloat, after arrangedSubview: UIView) -> Self {
         component.setCustomSpacing(spacing, after: arrangedSubview)
         return self

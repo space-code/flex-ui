@@ -5,13 +5,13 @@
 
 import UIKit
 
+@MainActor
 public extension FlexUI where Component: UILabel {
     /// Sets the text of the label.
     ///
     /// - Parameter text: The string to display as the label's text.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func text(_ text: String?) -> Self {
         component.text = text
         return self
@@ -22,7 +22,6 @@ public extension FlexUI where Component: UILabel {
     /// - Parameter attributedText: The attributed string to display as the label's text.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func attributedText(_ attributedText: NSAttributedString?) -> Self {
         component.attributedText = attributedText
         return self
@@ -33,7 +32,6 @@ public extension FlexUI where Component: UILabel {
     /// - Parameter font: The font to be applied to the label's text.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func font(_ font: UIFont) -> Self {
         component.font = font
         return self
@@ -44,7 +42,6 @@ public extension FlexUI where Component: UILabel {
     /// - Parameter color: The color to apply to the label's text.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func textColor(_ color: UIColor) -> Self {
         component.textColor = color
         return self
@@ -55,7 +52,6 @@ public extension FlexUI where Component: UILabel {
     /// - Parameter numberOfLines: The number of lines to which the label's text can wrap.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func numberOfLines(_ numberOfLines: Int) -> Self {
         component.numberOfLines = numberOfLines
         return self
@@ -66,7 +62,6 @@ public extension FlexUI where Component: UILabel {
     /// - Parameter textAlignment: The alignment of the text within the label.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func textAlignment(_ textAlignment: NSTextAlignment) -> Self {
         component.textAlignment = textAlignment
         return self
@@ -77,7 +72,6 @@ public extension FlexUI where Component: UILabel {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func adjustsFontSizeToFitWidth(_ adjustsFontSizeToFitWidth: Bool) -> Self {
         component.adjustsFontSizeToFitWidth = adjustsFontSizeToFitWidth
         return self
@@ -87,7 +81,6 @@ public extension FlexUI where Component: UILabel {
     ///
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func minimumScaleFactor(_ minimumScaleFactor: CGFloat) -> Self {
         component.minimumScaleFactor = minimumScaleFactor
         return self

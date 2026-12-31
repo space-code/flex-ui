@@ -8,13 +8,13 @@ import UIKit
 /// An extension to `FlexUI` that adds helper methods for configuring `UICollectionView` properties.
 /// These methods allow for fluent configuration of properties such as scroll indicators, selection,
 /// and registration of cells and headers.
+@MainActor
 public extension FlexUI where Component: UICollectionView {
     /// Toggles the visibility of vertical and horizontal scroll indicators.
     ///
     /// - Parameter isShow: A boolean indicating whether to show the scroll indicators.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func showScollIndicators(_ isShow: Bool) -> Self {
         component.showsVerticalScrollIndicator = isShow
         component.showsHorizontalScrollIndicator = isShow
@@ -26,7 +26,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter isEnabled: A boolean indicating whether scrolling is enabled or disabled.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func isScrollEnabled(_ isEnabled: Bool) -> Self {
         component.isScrollEnabled = isEnabled
         return self
@@ -37,7 +36,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter isAllowSelection: A boolean indicating whether selection is allowed.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func allowSelection(_ isAllowSelection: Bool) -> Self {
         component.allowsSelection = isAllowSelection
         return self
@@ -48,7 +46,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter isAlwaysBounceVertically: A boolean indicating whether vertical bounce should always be allowed.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func alwaysBounceVertical(_ isAlwaysBounceVertically: Bool) -> Self {
         component.alwaysBounceVertical = isAlwaysBounceVertically
         return self
@@ -61,7 +58,6 @@ public extension FlexUI where Component: UICollectionView {
     ///   - identifier: The reuse identifier for the cell.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func register(_ cellClass: AnyClass?, with identifier: String) -> Self {
         component.register(cellClass, forCellWithReuseIdentifier: identifier)
         return self
@@ -74,7 +70,6 @@ public extension FlexUI where Component: UICollectionView {
     ///   - identifier: The reuse identifier for the cell.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func register(_ nib: UINib?, with identifier: String) -> Self {
         component.register(nib, forCellWithReuseIdentifier: identifier)
         return self
@@ -87,7 +82,6 @@ public extension FlexUI where Component: UICollectionView {
     ///   - identifier: The reuse identifier for the header.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func register(_ headerClass: AnyClass?, _ identifier: String) -> Self {
         component.register(
             headerClass,
@@ -102,7 +96,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter delegate: The delegate object that conforms to `UICollectionViewDelegate`.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func delegate(_ delegate: UICollectionViewDelegate?) -> Self {
         component.delegate = delegate
         return self
@@ -113,7 +106,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter dataSource: The data source object that conforms to `UICollectionViewDataSource`.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func dataSource(_ dataSource: UICollectionViewDataSource?) -> Self {
         component.dataSource = dataSource
         return self
@@ -124,7 +116,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter inset: The insets to apply to the content of the collection view.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func contentInset(_ inset: UIEdgeInsets) -> Self {
         component.contentInset = inset
         return self
@@ -135,7 +126,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter isPagingEnabled: A boolean indicating whether paging is enabled.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func isPagingEnabled(_ isPagingEnabled: Bool) -> Self {
         component.isPagingEnabled = isPagingEnabled
         return self
@@ -146,7 +136,6 @@ public extension FlexUI where Component: UICollectionView {
     /// - Parameter refreshControl: The refresh control associated with the scroll view.
     /// - Returns: The current instance of `FlexUI` for further configuration.
     @discardableResult
-    @MainActor
     func refreshControl(_ refreshControl: UIRefreshControl) -> Self {
         component.refreshControl = refreshControl
         return self
